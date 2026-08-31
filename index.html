@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Probability & Statistics - Model Exam Portal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <h1>Model Exam Portal</h1>
+      <p>Course Outcomes Step-by-Step Assessment (5 COs x 2 Problems)</p>
+    </header>
+
+    <!-- Screen 1: Registration / Welcome -->
+    <div id="screen-welcome" class="screen glass-card active">
+      <h2 style="font-size: 1.8rem; margin-bottom: 0.5rem; font-weight: 700;">Candidate Authentication</h2>
+      <p style="color: var(--text-muted); margin-bottom: 2rem;">Please fill in your details to initialize the UBA09 Model Examination.</p>
+      
+      <form id="login-form">
+        <div class="form-group">
+          <label for="student-name">Full Name</label>
+          <input type="text" id="student-name" placeholder="Enter your full name" required>
+        </div>
+        <div class="form-group">
+          <label for="student-roll">Roll Number / Register Number</label>
+          <input type="text" id="student-roll" placeholder="e.g. 21CS001" required>
+        </div>
+        
+        <div style="margin-top: 2rem;">
+          <button type="submit" class="btn btn-primary" style="width: 100%;">
+            Start Examination
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Screen 2: Examination Interface -->
+    <div id="screen-exam" class="screen glass-card">
+      <div class="exam-header">
+        <div class="student-badge">
+          Candidate: <span id="display-student-name" style="font-weight: 600; color: var(--color-primary);">Student</span> (<span id="display-student-roll">ID</span>)
+        </div>
+        <div class="timer-badge">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+          <span id="exam-timer">20:00</span>
+        </div>
+      </div>
+
+      <!-- Question Grid Tracker -->
+      <div class="progress-grid" id="progress-grid">
+        <!-- Rendered dynamically -->
+      </div>
+
+      <!-- Active Question Container -->
+      <div class="question-container">
+        <div id="co-tag" class="co-indicator">CO1</div>
+        <h2 id="problem-title" style="font-size: 1.4rem; margin-bottom: 0.75rem; font-weight: 700;">Problem Title</h2>
+        <div id="problem-description" style="font-size: 1.1rem; line-height: 1.6; color: var(--text-main); margin-bottom: 2rem; background: rgba(15, 23, 42, 0.4); padding: 1.25rem; border-radius: 12px; border: 1px solid var(--border-color);">
+          Problem description
+        </div>
+        
+        <div id="steps-container">
+          <!-- Rendered dynamically -->
+        </div>
+      </div>
+
+      <!-- Exam Navigation -->
+      <div class="nav-buttons" style="margin-top: 2rem;">
+        <button id="btn-prev" class="btn btn-secondary">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+          Previous
+        </button>
+        <button id="btn-next" class="btn btn-secondary">
+          Next
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+        </button>
+        <button id="btn-submit" class="btn btn-primary" style="display: none; background: linear-gradient(135deg, var(--color-secondary) 0%, #059669 100%); box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);">
+          Submit Exam
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Screen 3: Evaluation Dashboard & Breakdown -->
+    <div id="screen-results" class="screen glass-card">
+      <div class="results-summary">
+        <div class="score-circle">
+          <span class="score-num" id="result-score-percent">0%</span>
+          <span class="score-total" id="result-score-raw">0 / 30 Steps Correct</span>
+        </div>
+        <h2 style="font-size: 1.8rem; margin-bottom: 0.5rem; font-weight: 700;">Evaluation Dashboard</h2>
+        <p style="color: var(--text-muted);">
+          Exam report generated for <span id="result-student-name" style="font-weight: 600; color: white;">Student</span> (<span id="result-student-roll">ID</span>)
+        </p>
+      </div>
+
+      <div class="results-stats">
+        <div class="stat-card">
+          <div class="stat-val" id="stat-time-taken">00:00</div>
+          <div class="stat-label">Time Taken</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val" id="stat-co-passed">0 / 5</div>
+          <div class="stat-label">COs Mastered</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val" id="stat-accuracy">0%</div>
+          <div class="stat-label">Step Accuracy</div>
+        </div>
+      </div>
+
+      <!-- CO Breakdown -->
+      <div class="co-performance-section">
+        <h3>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+          Course Outcome (CO) Performance Analysis
+        </h3>
+        <p style="color: var(--text-muted); margin-bottom: 1.5rem; font-size: 0.95rem;">
+          Students must satisfy at least 50% of the problem-solving steps in a Course Outcome to satisfy the threshold.
+        </p>
+        <div class="co-bar-container" id="co-bars-container">
+          <!-- Rendered dynamically -->
+        </div>
+      </div>
+
+      <!-- Detailed Review Panel -->
+      <div class="review-section">
+        <h3>Problem-by-Problem Review & Solutions</h3>
+        <div id="review-cards-container">
+          <!-- Rendered dynamically -->
+        </div>
+      </div>
+
+      <!-- Action Panel -->
+      <div style="margin-top: 3rem; text-align: center; display: flex; gap: 1rem; justify-content: center;">
+        <button id="btn-restart" class="btn btn-secondary">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"></path></svg>
+          Restart Exam
+        </button>
+        <button onclick="window.print()" class="btn btn-primary">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+          Print / Save PDF
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
